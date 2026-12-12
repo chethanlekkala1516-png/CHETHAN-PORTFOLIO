@@ -2,6 +2,7 @@ node_modules
 dist
 lighthouse-report*.json
 *.tsbuildinfo
+.vercel
 .env
 .env.local
 .env.*.local

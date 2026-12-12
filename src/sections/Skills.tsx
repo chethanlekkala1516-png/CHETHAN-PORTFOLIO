@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Atom,
   Braces,
+  Cpu,
   Database,
   FileCode,
   GitBranch,
@@ -10,6 +11,7 @@ import {
   Globe,
   Layers,
   LayoutGrid,
+  Network,
   Palette,
   Rocket,
   Server,
@@ -33,9 +35,19 @@ const ICONS: Record<string, LucideIcon> = {
   Git: GitBranch,
   GitHub: Github,
   'Google Antigravity': Rocket,
+  'Internet of Things': Cpu,
+  Blockchain: Network,
 };
 
-const CATEGORIES: Array<'All' | SkillCategory> = ['All', 'Programming', 'Frontend', 'Backend', 'Data', 'Tools'];
+const CATEGORIES: Array<'All' | SkillCategory> = [
+  'All',
+  'Programming',
+  'Frontend',
+  'Backend',
+  'Data',
+  'Tools',
+  'Emerging Technologies',
+];
 
 const STATUS_STYLES: Record<SkillStatus, string> = {
   Learning: 'border-acc/50 text-[#c4b0ff]',

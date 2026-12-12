@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Sparkles } from 'lucide-react';
 import { about, journey, profile } from '../data/portfolio';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal } from '../components/ui/Reveal';
@@ -20,6 +20,8 @@ function ProfilePhoto() {
           src={profile.photo}
           srcSet="/profile-400.jpg 400w, /profile.jpg 800w"
           sizes="(min-width: 1024px) 480px, 90vw"
+          loading="lazy"
+          decoding="async"
           alt={profile.photoAlt}
           className="aspect-[4/3] w-full object-cover object-top grayscale-[35%] transition-all duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
           onError={() => setVisible(false)}
@@ -149,6 +151,23 @@ export function About() {
                     <li key={item} className="flex gap-3 text-sm leading-relaxed text-primary/90">
                       <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-ice" aria-hidden="true" />
                       {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.26}>
+              <div className="mt-6 rounded-3xl border border-ice/25 bg-gradient-to-br from-ice/[0.07] to-acc/[0.05] p-7 sm:p-9">
+                <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.35em] text-muted">
+                  <Compass size={14} className="text-acc" aria-hidden="true" />
+                  Development goals
+                </h3>
+                <ul className="mt-5 space-y-4">
+                  {about.goals.map((goal) => (
+                    <li key={goal} className="flex gap-3 text-sm leading-relaxed text-primary/90">
+                      <ArrowRight size={16} className="mt-0.5 shrink-0 text-acc" aria-hidden="true" />
+                      {goal}
                     </li>
                   ))}
                 </ul>

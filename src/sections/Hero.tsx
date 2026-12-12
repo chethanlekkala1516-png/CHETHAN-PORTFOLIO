@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, ArrowUpRight, GraduationCap, Pause, Play } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { ArrowDown, ArrowUpRight, Github, GraduationCap, Pause, Play } from 'lucide-react';
+import { profile, socials } from '../data/portfolio';
 import { scrollToId } from '../lib/scroll';
 import { Magnetic } from '../components/ui/Magnetic';
 import { ResumeButton } from '../components/ui/ResumeButton';
@@ -72,7 +72,7 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
           </p>
 
           <h1 className="mt-6 font-display font-bold leading-[0.95] tracking-tight">
-            <span className="sr-only">{profile.displayName}. </span>
+            <span className="sr-only">{profile.fullName}. Building intelligent experiences through code. </span>
             <span className="block overflow-hidden pb-1" aria-hidden="true">
               {NAME_LETTERS.map((letter, i) => (
                 <span key={i} className="hero-letter chrome-text inline-block text-[clamp(3.6rem,12vw,9rem)]">
@@ -81,14 +81,13 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
               ))}
               <span className="hero-letter gradient-text inline-block text-[clamp(3.6rem,12vw,9rem)]">.</span>
             </span>
-            <span className="hero-fade mt-4 block text-[clamp(1.35rem,3.4vw,2.6rem)] font-semibold tracking-[0.08em]">
-              {/* Decorative display treatment (outlined/gradient text is exempt from
-                  contrast audits when aria-hidden); AT gets the sr-only phrase. */}
+            <span className="hero-fade mt-4 block text-[clamp(1.15rem,3vw,2.3rem)] font-semibold leading-[1.15] tracking-[0.04em]">
+              {/* Decorative display treatment (gradient/outlined text is exempt from
+                  contrast audits when aria-hidden); AT gets the sr-only phrase above. */}
               <span aria-hidden="true">
-                <span className="gradient-text">ENGINEERING</span>{' '}
-                <span className="text-[#D9D9E6]">THE FUTURE</span>
+                <span className="gradient-text">BUILDING INTELLIGENT</span>{' '}
+                <span className="text-[#D9D9E6]">EXPERIENCES THROUGH CODE.</span>
               </span>
-              <span className="sr-only">Engineering the future</span>
             </span>
           </h1>
 
@@ -116,6 +115,18 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
               </button>
             </Magnetic>
             <Magnetic>
+              <a
+                href={socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-[0.18em] text-primary backdrop-blur transition-colors hover:border-acc/50 hover:bg-white/[0.08]"
+                aria-label="View GitHub profile (opens in a new tab)"
+              >
+                <Github size={16} aria-hidden="true" />
+                VIEW GITHUB
+              </a>
+            </Magnetic>
+            <Magnetic>
               <button
                 type="button"
                 onClick={() => scrollToId('contact')}
@@ -129,6 +140,10 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
           </div>
 
           <div className="hero-fade mt-10 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-2 text-emerald-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" aria-hidden="true" />
+              Currently learning, building &amp; exploring
+            </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2">
               <GraduationCap size={14} className="text-ice" aria-hidden="true" />
               B.Tech — IoT &amp; Blockchain Technology

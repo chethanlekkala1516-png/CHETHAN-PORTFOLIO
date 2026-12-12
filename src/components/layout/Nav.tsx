@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Github, Linkedin, Menu, X } from 'lucide-react';
+import { Github, Linkedin, Menu, Search, X } from 'lucide-react';
 import { navLinks, profile, socials, type NavId } from '../../data/portfolio';
 import { getLenis, scrollToId, scrollToTop } from '../../lib/scroll';
 import { LocalClock } from '../ui/LocalClock';
@@ -132,6 +132,18 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('lckr:open-palette'))}
+              className="hidden items-center gap-2 rounded-full border border-white/12 px-3.5 py-2 text-[11px] font-semibold tracking-[0.18em] text-muted transition-colors hover:border-white/30 hover:text-primary md:inline-flex"
+              aria-label="Open quick navigation (Control K)"
+            >
+              <Search size={14} aria-hidden="true" />
+              NAVIGATE
+              <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] tracking-normal text-primary/80">
+                Ctrl K
+              </kbd>
+            </button>
             <LocalClock className="hidden xl:inline-flex" />
             <a
               href={socials.github}

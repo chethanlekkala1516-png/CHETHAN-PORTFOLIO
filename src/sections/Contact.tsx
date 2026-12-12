@@ -10,10 +10,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
 interface FormState {
   name: string;
   email: string;
+  subject: string;
   message: string;
 }
 
-const INITIAL: FormState = { name: '', email: '', message: '' };
+const INITIAL: FormState = { name: '', email: '', subject: '', message: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputCls =
@@ -31,6 +32,7 @@ export function Contact() {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (data.name.trim().length < 2) next.name = 'Please enter your name.';
     if (!EMAIL_RE.test(data.email.trim())) next.email = 'Please enter a valid email address.';
+    if (data.subject.trim().length < 3) next.subject = 'Please add a short subject.';
     if (data.message.trim().length < 10) next.message = 'Tell me a little more (at least 10 characters).';
     return next;
   };
@@ -68,7 +70,7 @@ export function Contact() {
     }
 
     if (contact.email) {
-      const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+      const subject = encodeURIComponent(form.subject.trim() || `Portfolio enquiry from ${form.name}`);
       const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
       window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
       setStatus('sent');
@@ -227,6 +229,9 @@ export function Contact() {
               <div className="grid gap-6 sm:grid-cols-2">
                 {field('name', 'Your name', { type: 'text', autoComplete: 'name', placeholder: 'Jane Smith', required: true })}
                 {field('email', 'Email address', { type: 'email', autoComplete: 'email', placeholder: 'jane@example.com', required: true })}
+              </div>
+              <div className="mt-6">
+                {field('subject', 'Subject', { type: 'text', placeholder: 'Collaboration, question, opportunity…', required: true })}
               </div>
               <div className="mt-6">
                 {field('message', 'Message', { placeholder: 'Tell me about your idea…', required: true, rows: 5 }, true)}

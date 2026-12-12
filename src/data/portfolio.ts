@@ -62,7 +62,7 @@ export const about = {
   headlineTop: 'MORE THAN',
   headlineAccent: 'JUST CODE.',
   paragraphs: [
-    "I'm Chethan Kumar Reddy — a B.Tech student in IoT and Blockchain Technology at NIAT, Annamacharya University (batch of 2026–2030). I care about how software, connected devices and emerging technology come together to solve real, everyday problems.",
+    "I'm Chethan Kumar Reddy — a first-year B.Tech student in IoT and Blockchain Technology at NIAT, Annamacharya University (batch of 2026–2030). I care about how software, connected devices and emerging technology come together to solve real, everyday problems.",
     'My work sits at the intersection of building and exploring: designing web experiences, experimenting with intelligent systems, and learning how blockchain and connected devices might reshape the products we use daily.',
     'This portfolio is where that journey is recorded honestly — what I am learning, what I am building, and where I am headed next. No inflated titles, no borrowed achievements. Just the process, in public.',
   ],
@@ -79,12 +79,23 @@ export const about = {
     'Deepening fundamentals in JavaScript, React and backend development',
     'Exploring how IoT and blockchain connect to real-world problems',
   ],
+  goals: [
+    'Deepen JavaScript, React and backend fundamentals through shipped projects',
+    'Keep building practical applications that solve real student problems',
+    'Explore IoT, blockchain and AI-assisted development hands-on',
+  ],
 };
 
 /* ─── Skills ─────────────────────────────────────────────────────────────── */
 
 export type SkillStatus = 'Learning' | 'Exploring' | 'Used in projects';
-export type SkillCategory = 'Programming' | 'Frontend' | 'Backend' | 'Data' | 'Tools';
+export type SkillCategory =
+  | 'Programming'
+  | 'Frontend'
+  | 'Backend'
+  | 'Data'
+  | 'Tools'
+  | 'Emerging Technologies';
 
 export interface Skill {
   name: string;
@@ -106,6 +117,8 @@ export const skills: Skill[] = [
   { name: 'Git', category: 'Tools', status: 'Used in projects' },
   { name: 'GitHub', category: 'Tools', status: 'Used in projects' },
   { name: 'Google Antigravity', category: 'Tools', status: 'Exploring' },
+  { name: 'Internet of Things', category: 'Emerging Technologies', status: 'Exploring' },
+  { name: 'Blockchain', category: 'Emerging Technologies', status: 'Exploring' },
 ];
 
 /* ─── Projects ───────────────────────────────────────────────────────────── */
@@ -132,6 +145,12 @@ export interface Project {
    * automatically. Leave null/omitted to keep the designed preview panel.
    */
   image?: string | null;
+  /** Honest development status — never claim "complete/live" unless verified. */
+  status: string;
+  /** What Chethan personally did on this project. */
+  contribution: string;
+  /** Filter group used by the Projects filter UI. */
+  group: 'AI' | 'Productivity' | 'Creative';
   github: string | null;
   live: string | null;
 }
@@ -164,6 +183,9 @@ export const projects: Project[] = [
     visual: { from: '#9875FF', to: '#68D8FF', glyph: 'F1', blocks: ['Report', 'Match', 'Verify', 'Recover'] },
     // Real screenshot captured from the running FINDIT AI app (1440×1000).
     image: '/projects/findit.jpg',
+    status: 'Built · Source on GitHub',
+    contribution: 'Solo build — product design, frontend, backend API and AI integration',
+    group: 'AI',
     // Verified from the existing workspace repository (git remote).
     github: 'https://github.com/chethanlekkala1516-png/Lost-Found',
     live: null,
@@ -185,6 +207,9 @@ export const projects: Project[] = [
     learnings: 'Structuring everyday data into a calm, glanceable interface.',
     stack: [],
     visual: { from: '#68D8FF', to: '#7CFFC4', glyph: '₹', blocks: ['Due', 'Paid', 'Summary', 'Remind'] },
+    status: 'In progress — link coming soon',
+    contribution: 'Designed & built by Chethan Kumar Reddy',
+    group: 'Productivity',
     github: null,
     live: null,
   },
@@ -205,6 +230,9 @@ export const projects: Project[] = [
     learnings: 'Designing for habit loops — small daily wins over big complex systems.',
     stack: [],
     visual: { from: '#FFB86B', to: '#FF6B9D', glyph: 'S/', blocks: ['Today', 'Sessions', 'Streak', 'Week'] },
+    status: 'In progress — link coming soon',
+    contribution: 'Designed & built by Chethan Kumar Reddy',
+    group: 'Productivity',
     github: null,
     live: null,
   },
@@ -225,6 +253,9 @@ export const projects: Project[] = [
     learnings: 'Prioritisation UX — surfacing what matters next without overwhelming the student.',
     stack: [],
     visual: { from: '#FF6B9D', to: '#9875FF', glyph: 'D!', blocks: ['Timeline', 'Urgent', 'Remind', 'Done'] },
+    status: 'In progress — link coming soon',
+    contribution: 'Designed & built by Chethan Kumar Reddy',
+    group: 'Productivity',
     github: null,
     live: null,
   },
@@ -250,8 +281,11 @@ export const projects: Project[] = [
     learnings: 'Shipping a production build: bundle splitting, lazy 3D, accessibility passes and honest content discipline.',
     stack: ['React', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'Motion', 'Tailwind CSS'],
     visual: { from: '#9875FF', to: '#68D8FF', glyph: 'L.', blocks: ['Hero', 'Work', 'Journey', 'Contact'] },
+    status: "Live — you're looking at it",
+    contribution: 'Designed & built by Chethan Kumar Reddy',
+    group: 'Creative',
     github: null,
-    live: null,
+    live: 'https://lckr-portfolio.vercel.app',
   },
 ];
 
@@ -306,6 +340,13 @@ export const journey: Milestone[] = [
     description:
       'Going deeper on IoT, blockchain and creative digital experiences — and documenting the journey honestly, project by project.',
     tag: 'Next horizon',
+  },
+  {
+    step: '07',
+    title: "Next — Deeper, Better, Shipped",
+    description:
+      'Current goals: deepen fundamentals in JavaScript, React and backend development, keep shipping practical applications, and explore IoT, blockchain and AI-assisted tools — documented honestly, project by project.',
+    tag: 'Future goals',
   },
 ];
 

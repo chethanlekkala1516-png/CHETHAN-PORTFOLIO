@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Github, Linkedin } from 'lucide-react';
-import { navLinks, profile, socials } from '../../data/portfolio';
+import { contact, navLinks, profile, socials } from '../../data/portfolio';
 import { scrollToId, scrollToTop } from '../../lib/scroll';
 import { LocalClock } from '../ui/LocalClock';
 import { ResumeButton } from '../ui/ResumeButton';
@@ -102,6 +102,17 @@ export function Footer() {
               <li>{profile.role}</li>
               <li>{profile.institution}</li>
               <li>Batch {profile.batch}</li>
+              {contact.email && (
+                <li>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="break-all transition-colors hover:text-ice"
+                    aria-label={`Email ${contact.email}`}
+                  >
+                    {contact.email}
+                  </a>
+                </li>
+              )}
             </ul>
             <div className="mt-5">
               <ResumeButton variant="footer" />

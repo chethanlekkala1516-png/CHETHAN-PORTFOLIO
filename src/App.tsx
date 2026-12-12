@@ -3,6 +3,8 @@ import { AnimatePresence } from 'motion/react';
 import Lenis from 'lenis';
 import { Intro } from './components/Intro';
 import { Cursor } from './components/Cursor';
+import { CommandPalette } from './components/CommandPalette';
+import { BackToTop } from './components/ui/BackToTop';
 import { ProgressBar } from './components/ProgressBar';
 import { Nav } from './components/layout/Nav';
 import { Footer } from './components/layout/Footer';
@@ -87,6 +89,8 @@ export default function App() {
       <ProgressBar />
       <Cursor />
       <Nav />
+      <CommandPalette />
+      <BackToTop />
 
       <main>
         <Hero started={!showIntro} paused={motionPaused} onToggleMotion={toggleMotion} />

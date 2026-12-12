@@ -187,10 +187,13 @@ function ProjectCard({ project, flip }: { project: Project; flip: boolean }) {
 
       <div className={`lg:col-span-6 ${flip ? 'lg:order-1' : ''}`}>
         <Reveal>
-          <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">
+          <p className="flex flex-wrap items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">
             <span className="font-display text-ice">{project.index}</span>
             <span className="h-px w-8 bg-white/20" aria-hidden="true" />
             {project.category}
+            <span className="rounded-full border border-ice/35 px-2.5 py-1 text-[9px] font-semibold normal-case tracking-[0.12em] text-ice">
+              {project.status}
+            </span>
           </p>
           <h3
             id={`project-title-${project.id}`}
@@ -266,6 +269,16 @@ function ProjectCard({ project, flip }: { project: Project; flip: boolean }) {
                   <h4 className="text-[11px] font-bold uppercase tracking-[0.3em] text-ice">Approach &amp; solution</h4>
                   <p className="mt-2.5 text-sm leading-relaxed text-primary/85">{project.approach}</p>
                 </div>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <h4 className="text-[11px] font-bold uppercase tracking-[0.3em] text-ice">My contribution</h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-primary/85">{project.contribution}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[11px] font-bold uppercase tracking-[0.3em] text-ice">Status</h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-primary/85">{project.status}</p>
+                  </div>
+                </div>
                 <div>
                   <h4 className="text-[11px] font-bold uppercase tracking-[0.3em] text-ice">Key features</h4>
                   <ul className="mt-2.5 space-y-2">
@@ -291,6 +304,11 @@ function ProjectCard({ project, flip }: { project: Project; flip: boolean }) {
 }
 
 export function Projects() {
+  const [groupFilter, setGroupFilter] = useState<string>('All');
+  const groups = ['All', ...Array.from(new Set(projects.map((p) => p.group)))];
+  const visibleProjects =
+    groupFilter === 'All' ? projects : projects.filter((p) => p.group === groupFilter);
+
   return (
     <section id="projects" className="relative overflow-hidden py-28 md:py-36" aria-label="Projects">
       <div className="pointer-events-none absolute right-0 top-40 h-[460px] w-[460px] rounded-full bg-ice/[0.06] blur-[150px]" aria-hidden="true" />
@@ -306,8 +324,32 @@ export function Projects() {
           description="Real projects, documented honestly — the problem, the approach, and what each one taught me. Expand any project for the full story."
         />
 
+        <Reveal>
+          <div className="mb-14 flex flex-wrap gap-2" role="group" aria-label="Filter projects by type">
+            {groups.map((group) => {
+              const count =
+                group === 'All' ? projects.length : projects.filter((p) => p.group === group).length;
+              return (
+                <button
+                  key={group}
+                  type="button"
+                  onClick={() => setGroupFilter(group)}
+                  aria-pressed={groupFilter === group}
+                  className={`rounded-full px-4 py-2 text-[11px] font-bold tracking-[0.18em] transition-all duration-300 ${
+                    groupFilter === group
+                      ? 'bg-gradient-to-r from-acc to-ice text-[#0b0618]'
+                      : 'border border-white/12 text-muted hover:border-white/30 hover:text-primary'
+                  }`}
+                >
+                  {group.toUpperCase()} ({count})
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
         <div className="space-y-24 md:space-y-32">
-          {projects.map((project, i) => (
+          {visibleProjects.map((project, i) => (
             <ProjectCard key={project.id} project={project} flip={i % 2 === 1} />
           ))}
         </div>
