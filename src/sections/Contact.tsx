@@ -5,7 +5,7 @@ import { contact, socials } from '../data/portfolio';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal } from '../components/ui/Reveal';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
+type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error' | 'unconfigured';
 
 interface FormState {
   name: string;
@@ -52,8 +52,18 @@ export function Contact() {
       return;
     }
 
+    const openMailApp = (): boolean => {
+      if (!contact.email) return false;
+      const subject = encodeURIComponent(form.subject.trim() || `Portfolio enquiry from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+      return true;
+    };
+
+    setStatus('sending');
+
+    // 1) Explicit external endpoint (Formspree, Web3Forms, …) if configured.
     if (contact.endpoint) {
-      setStatus('sending');
       try {
         const res = await fetch(contact.endpoint, {
           method: 'POST',
@@ -69,15 +79,33 @@ export function Contact() {
       return;
     }
 
-    if (contact.email) {
-      const subject = encodeURIComponent(form.subject.trim() || `Portfolio enquiry from ${form.name}`);
-      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
-      setStatus('sent');
+    // 2) Built-in serverless delivery (/api/contact → Resend, key server-side).
+    //    A 503 means the owner hasn't added the delivery key yet — in that
+    //    case (and on any other failure) fall through to the mail app below
+    //    instead of pretending the message was sent.
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, company: honeypot }),
+      });
+      if (res.ok) {
+        setStatus('sent');
+        setForm(INITIAL);
+        return;
+      }
+    } catch {
+      // No API reachable (e.g. plain `vite dev`) — fall through to mailto.
+    }
+
+    // 3) Fallback: compose the message in the visitor's own mail app.
+    //    Honest status — the visitor still has to press send there.
+    if (openMailApp()) {
+      setStatus('mailto');
       return;
     }
 
-    // No endpoint / email configured yet — be honest instead of faking success.
+    // Nothing configured at all — say so plainly instead of faking success.
     setStatus('unconfigured');
   };
 
@@ -196,7 +224,7 @@ export function Contact() {
                   {contact.email ? (
                     <>Write to <span className="text-primary">{contact.email}</span> — or use the form.</>
                   ) : (
-                    <>The form is ready; connect its endpoint in <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-ice">.env.local</code> (see README). Until then, LinkedIn and GitHub above are the fastest way to reach me.</>
+                    <>Use the form, or reach me instantly on LinkedIn and GitHub above.</>
                   )}
                 </p>
               </div>
@@ -241,9 +269,26 @@ export function Contact() {
                 {status === 'sent' && (
                   <p className="flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-5 py-3.5 text-sm text-emerald-200">
                     <CheckCircle2 size={17} aria-hidden="true" />
-                    {contact.endpoint
-                      ? 'Message sent — thank you. I will get back to you soon.'
-                      : 'Your email app should now be open with the message ready to send.'}
+                    Message sent — thank you. I will get back to you soon.
+                  </p>
+                )}
+                {status === 'mailto' && (
+                  <p className="flex items-start gap-2 rounded-2xl border border-ice/30 bg-ice/10 px-5 py-3.5 text-sm leading-relaxed text-ice">
+                    <Mail size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Direct sending isn&apos;t available right now, so your email app should have opened
+                      with your message ready — just press <strong>send</strong> there and I&apos;ll receive
+                      it.{' '}
+                      {contact.email && (
+                        <>
+                          No email app? Write to{' '}
+                          <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-2">
+                            {contact.email}
+                          </a>{' '}
+                          directly.
+                        </>
+                      )}
+                    </span>
                   </p>
                 )}
                 {status === 'error' && (
@@ -256,10 +301,8 @@ export function Contact() {
                   <p className="flex items-start gap-2 rounded-2xl border border-ice/30 bg-ice/10 px-5 py-3.5 text-sm leading-relaxed text-ice">
                     <Mail size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>
-                      This form validates and is ready — it just needs a delivery endpoint (owner: set{' '}
-                      <code className="rounded bg-white/10 px-1">VITE_CONTACT_ENDPOINT</code>, or{' '}
-                      <code className="rounded bg-white/10 px-1">VITE_CONTACT_EMAIL</code> for the mail app
-                      fallback). Meanwhile, LinkedIn or GitHub above will reach me right away.
+                      This form isn&apos;t fully connected just yet — LinkedIn above is the fastest way to
+                      reach me right now, and your message there will land for sure.
                     </span>
                   </p>
                 )}

@@ -113,12 +113,19 @@ Push an entry into the `achievements` array (`title`, `issuer`, `year`, `image`,
 ### Add your résumé (PDF)
 Drop the file at `public/resume.pdf` — "MY RÉSUMÉ" buttons appear automatically in the hero and footer (they check the file exists and stay hidden until it does).
 
-### Configure the contact form
-Copy `.env.example` to `.env.local`:
-- `VITE_CONTACT_ENDPOINT` — any endpoint accepting `POST { name, email, message }` JSON (Formspree, Web3Forms, your own API…). **Never** put secret API keys in `VITE_` variables — they ship to the browser.
-- Or set `profile.email` in `portfolio.ts` — or `VITE_CONTACT_EMAIL=you@example.com` in `.env.local` — to enable the mailto fallback (the form composes the message in the visitor's mail app).
+### Configure the contact form (message delivery)
+Delivery order on submit: **(1)** `VITE_CONTACT_ENDPOINT` if set → **(2)** the built-in serverless function `api/contact.ts` (Resend) → **(3)** the visitor's mail app (`mailto:` fallback, honestly labelled — never a fake "sent").
 
-With neither configured, the form validates and politely explains the situation while pointing visitors to LinkedIn/GitHub — no fake "message sent".
+**Enable real inbox delivery (free, ~2 minutes, one-time):**
+1. Create a free account at [resend.com](https://resend.com) signing up with the inbox that should receive messages (e.g. `chethanlekkala1516@gmail.com`), verify that email, then create an **API key** (starts with `re_…`).
+2. In Vercel → project `lckr-portfolio` → **Settings → Environment Variables** (Production), add:
+   - `RESEND_API_KEY` = your key *(server-only secret — never add a `VITE_` prefix; `VITE_` variables ship to the browser)*
+   - `CONTACT_TO_EMAIL` = the receiving inbox (defaults to the owner Gmail above)
+   - `CONTACT_FROM_EMAIL` = *(optional)* leave unset to use Resend's sandbox sender `onboarding@resend.dev`, which can only deliver to the Resend account owner's email — exactly right for a contact form. Set it only after verifying a domain in Resend.
+3. Also add `VITE_CONTACT_EMAIL` = your email as a **persistent** project env var (Production) — it is baked in at build time (for the displayed address + mailto fallback). ⚠️ A one-off `vercel deploy --env …` flag does **not** persist into the Vite build; use the dashboard/CLI env storage, then redeploy.
+4. Redeploy (`npx vercel --prod` or push). Until the Resend key exists, `/api/contact` returns `503 not-configured` and the form falls back to the visitor's mail app.
+
+Alternatives: set `VITE_CONTACT_ENDPOINT` to any service accepting `POST { name, email, subject, message }` JSON (Formspree, Web3Forms, …) — it takes priority. Locally, copy `.env.example` to `.env.local`; use `vercel env pull .env.local` + `vercel dev` to test `/api/contact` on your machine.
 
 ### SEO / deployment domain
 Production: **https://lckr-portfolio.vercel.app** (canonical, `robots.txt`, and `sitemap.xml` already point there; OG/Twitter cards use absolute URLs). If you attach a custom domain later, update those three files + the `og:url`/`og:image` tags to match. The social preview uses `og-image.png` (some platforms ignore SVG) — regenerate it with `powershell -ExecutionPolicy Bypass -File scripts\generate-og-image.ps1` after any brand change.
