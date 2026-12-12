@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08080D"/>
+      <stop offset="0.6" stop-color="#101018"/>
+      <stop offset="1" stop-color="#16121F"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9875FF"/>
+      <stop offset="1" stop-color="#68D8FF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#9875FF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9875FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="80" y="150" font-family="monospace" font-size="22" letter-spacing="6" fill="#A0A0B2">LEKKALA CHETHAN KUMAR REDDY</text>
+  <text x="76" y="330" font-family="sans-serif" font-weight="700" font-size="170" fill="#F5F5FA">LCKR<tspan fill="url(#g)">.</tspan></text>
+  <text x="80" y="405" font-family="sans-serif" font-size="34" letter-spacing="3" fill="#68D8FF">ENGINEERING IDEAS INTO DIGITAL EXPERIENCES</text>
+  <text x="80" y="545" font-family="monospace" font-size="24" fill="#A0A0B2">THINK. BUILD. INNOVATE.</text>
+</svg>
