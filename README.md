@@ -125,7 +125,7 @@ Delivery order on submit: **(1)** `VITE_CONTACT_ENDPOINT` if set → **(2)** the
 3. Also add `VITE_CONTACT_EMAIL` = your email as a **persistent** project env var (Production) — it is baked in at build time (for the displayed address + mailto fallback). ⚠️ A one-off `vercel deploy --env …` flag does **not** persist into the Vite build; use the dashboard/CLI env storage, then redeploy.
 4. Redeploy (`npx vercel --prod` or push). Until the Resend key exists, `/api/contact` returns `503 not-configured` and the form falls back to the visitor's mail app.
 
-Alternatives: set `VITE_CONTACT_ENDPOINT` to any service accepting `POST { name, email, subject, message }` JSON (Formspree, Web3Forms, …) — it takes priority. Locally, copy `.env.example` to `.env.local`; use `vercel env pull .env.local` + `vercel dev` to test `/api/contact` on your machine.
+Alternatives: set `VITE_CONTACT_ENDPOINT` to any service accepting `POST { name, email, subject, message }` JSON (Formspree, Web3Forms, …) — it takes priority. Locally, copy `.env.example` to `.env.local`; use `vercel env pull .env.local` + `vercel dev` to test `/api/contact` on your machine. Backend liveness: `GET /api/health` → `{ ok: true, … }`. Unknown URLs render a custom 404 page (SPA rewrite → `NotFound`).
 
 ### SEO / deployment domain
 Production: **https://lckr-portfolio.vercel.app** (canonical, `robots.txt`, and `sitemap.xml` already point there; OG/Twitter cards use absolute URLs). If you attach a custom domain later, update those three files + the `og:url`/`og:image` tags to match. The social preview uses `og-image.png` (some platforms ignore SVG) — regenerate it with `powershell -ExecutionPolicy Bypass -File scripts\generate-og-image.ps1` after any brand change.

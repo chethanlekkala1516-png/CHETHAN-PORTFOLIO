@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, ArrowUpRight, Github, GraduationCap, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, GraduationCap, Linkedin, Pause, Play } from 'lucide-react';
 import { profile, socials } from '../data/portfolio';
 import { scrollToId } from '../lib/scroll';
 import { Magnetic } from '../components/ui/Magnetic';
@@ -67,6 +67,18 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
         {/* Copy */}
         <div className="lg:col-span-7">
           <p className="hero-fade flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.4em] text-muted">
+            {/* Owner photo (same real file as About) — decorative beside the printed name */}
+            <img
+              src="/profile-400.jpg"
+              alt=""
+              width={40}
+              height={40}
+              decoding="async"
+              className="h-10 w-10 shrink-0 rounded-full object-cover object-top ring-1 ring-white/25"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
             <span className="h-1.5 w-1.5 rounded-full bg-ice animate-pulse-dot" aria-hidden="true" />
             {profile.fullName}
           </p>
@@ -124,6 +136,18 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
               >
                 <Github size={16} aria-hidden="true" />
                 VIEW GITHUB
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-[0.18em] text-primary backdrop-blur transition-colors hover:border-ice/50 hover:bg-white/[0.08]"
+                aria-label="Connect on LinkedIn (opens in a new tab)"
+              >
+                <Linkedin size={16} aria-hidden="true" />
+                LINKEDIN
               </a>
             </Magnetic>
             <Magnetic>

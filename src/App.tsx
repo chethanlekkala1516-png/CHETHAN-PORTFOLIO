@@ -15,6 +15,7 @@ import { Projects } from './sections/Projects';
 import { Journey } from './sections/Journey';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
+import { NotFound } from './sections/NotFound';
 import { setLenis } from './lib/scroll';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
@@ -30,7 +31,12 @@ function hasSeenIntro(): boolean {
 
 export default function App() {
   const reduced = useReducedMotion();
-  const [showIntro, setShowIntro] = useState<boolean>(() => !hasSeenIntro());
+  /* Unknown paths (SPA rewrite serves index.html) get the custom 404 */
+  const [isNotFound] = useState<boolean>(() => {
+    const p = window.location.pathname;
+    return p !== '/' && p !== '/index.html';
+  });
+  const [showIntro, setShowIntro] = useState<boolean>(() => !isNotFound && !hasSeenIntro());
   const [motionPaused, setMotionPaused] = useState<boolean>(false);
 
   /* honour OS reduced-motion as the initial pause state */
@@ -74,6 +80,8 @@ export default function App() {
   }, [showIntro, reduced]);
 
   const toggleMotion = useCallback(() => setMotionPaused((p) => !p), []);
+
+  if (isNotFound) return <NotFound />;
 
   return (
     <div className={`noise min-h-screen bg-ink font-body text-primary ${motionPaused ? 'motion-paused' : ''}`}>
