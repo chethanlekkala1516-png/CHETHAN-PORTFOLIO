@@ -75,12 +75,12 @@ export function Intro({ onDone }: IntroProps) {
         {LETTERS.map((letter) => (
           <span
             key={letter}
-            className="intro-letter inline-block font-sora text-7xl font-extrabold tracking-tight text-primary sm:text-8xl"
+            className="intro-letter inline-block font-mono text-7xl font-extrabold tracking-tight text-primary sm:text-8xl"
           >
             {letter}
           </span>
         ))}
-        <span className="intro-letter inline-block font-sora text-7xl font-extrabold text-acc sm:text-8xl">
+        <span className="intro-letter inline-block font-mono text-7xl font-extrabold text-acc sm:text-8xl">
           .
         </span>
       </div>

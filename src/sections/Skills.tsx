@@ -44,7 +44,7 @@ const CATEGORIES: Array<'All' | SkillCategory> = [
   'Programming',
   'Frontend',
   'Backend',
-  'Data',
+  'Databases',
   'Tools',
   'Emerging Technologies',
 ];
@@ -108,7 +108,7 @@ export function Skills() {
               <div className="absolute inset-[12%] rounded-full border border-white/[0.08] animate-spin-slow" aria-hidden="true" />
               <div className="absolute inset-[24%] rounded-full border border-dashed border-white/[0.1] animate-spin-slower" aria-hidden="true" />
               <div
-                className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-acc/25 to-ice/15 font-sora text-lg font-extrabold text-primary shadow-[0_0_60px_rgba(152,117,255,0.3)]"
+                className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-acc/25 to-ice/15 font-mono text-lg font-extrabold text-primary shadow-[0_0_60px_rgba(152,117,255,0.3)]"
                 aria-hidden="true"
               >
                 LCKR.

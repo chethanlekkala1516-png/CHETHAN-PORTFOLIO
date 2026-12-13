@@ -14,7 +14,7 @@ export function Footer() {
   useEffect(() => {
     console.log(
       '%cLCKR.%c  Think. Build. Innovate. — built by Chethan Kumar Reddy',
-      'font-size:22px;font-weight:800;color:#9875FF',
+      'font-size:22px;font-weight:800;color:#9B72FF',
       'font-size:12px;color:#A0A0B2',
     );
     return () => {
@@ -43,7 +43,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleMonogram}
-              className="font-sora text-4xl font-extrabold tracking-tight text-primary"
+              className="font-mono text-4xl font-extrabold tracking-tight text-primary"
               aria-label="LCKR — back to top"
               title="LCKR — Think. Build. Innovate."
             >
@@ -138,7 +138,7 @@ export function Footer() {
       </div>
 
       <div
-        className="footer-giant pointer-events-none select-none text-center font-sora text-[18vw] font-extrabold leading-[0.75] text-white/[0.03]"
+        className="footer-giant pointer-events-none select-none text-center font-mono text-[18vw] font-extrabold leading-[0.75] text-white/[0.03]"
         data-text="LCKR"
         aria-hidden="true"
       />

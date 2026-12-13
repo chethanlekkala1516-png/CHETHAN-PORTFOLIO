@@ -49,9 +49,9 @@ export function HeroScene({ paused }: HeroSceneProps) {
     camera.position.set(0, 0, 7.2);
 
     /* ─── Lights: electric violet + ice blue over the environment reflections ─── */
-    const violetLight = new THREE.DirectionalLight(0x9875ff, 3.2);
+    const violetLight = new THREE.DirectionalLight(0x9b72ff, 3.2);
     violetLight.position.set(-4, 3, 4);
-    const iceLight = new THREE.DirectionalLight(0x68d8ff, 2.6);
+    const iceLight = new THREE.DirectionalLight(0x45d9c4, 2.6);
     iceLight.position.set(4, -2, 3);
     const rimLight = new THREE.DirectionalLight(0xffffff, 1.1);
     rimLight.position.set(0, 4, -3);
@@ -75,20 +75,20 @@ export function HeroScene({ paused }: HeroSceneProps) {
     /* Faint geometric shell */
     const shell = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.86, 1),
-      new THREE.MeshBasicMaterial({ color: 0x9875ff, wireframe: true, transparent: true, opacity: 0.13 }),
+      new THREE.MeshBasicMaterial({ color: 0x9b72ff, wireframe: true, transparent: true, opacity: 0.13 }),
     );
     group.add(shell);
 
     /* Orbital rings */
     const ringMatViolet = new THREE.MeshStandardMaterial({
-      color: 0x9875ff,
+      color: 0x9b72ff,
       metalness: 0.9,
       roughness: 0.28,
       emissive: 0x4a2fa3,
       emissiveIntensity: 0.55,
     });
     const ringMatIce = new THREE.MeshStandardMaterial({
-      color: 0x68d8ff,
+      color: 0x45d9c4,
       metalness: 0.9,
       roughness: 0.28,
       emissive: 0x155e75,
@@ -102,7 +102,7 @@ export function HeroScene({ paused }: HeroSceneProps) {
 
     /* Satellites */
     const satellites: { mesh: THREE.Mesh; radius: number; speed: number; phase: number; tilt: number }[] = [];
-    const satColors = [0x9875ff, 0x68d8ff, 0xe8e8f4, 0x9875ff, 0x68d8ff];
+    const satColors = [0x9b72ff, 0x45d9c4, 0xe8e8f4, 0x9b72ff, 0x45d9c4];
     for (let i = 0; i < 5; i++) {
       const mesh = new THREE.Mesh(
         new THREE.SphereGeometry(0.09 + (i % 2) * 0.04, 24, 24),

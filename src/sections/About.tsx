@@ -48,7 +48,7 @@ export function About() {
   return (
     <section id="about" className="relative overflow-hidden py-28 md:py-36" aria-label="About Chethan">
       <div
-        className="pointer-events-none absolute -right-40 top-0 select-none font-sora text-[10rem] font-extrabold leading-none text-outline opacity-[0.07] lg:text-[16rem]"
+        className="pointer-events-none absolute -right-40 top-0 select-none font-mono text-[10rem] font-extrabold leading-none text-outline opacity-[0.07] lg:text-[16rem]"
         aria-hidden="true"
       >
         ABOUT

@@ -51,7 +51,7 @@ function ProjectVisual({ project }: { project: Project }) {
           Screenshot
         </span>
         <span
-          className="pointer-events-none absolute -bottom-4 right-3 select-none font-sora text-[7rem] font-extrabold leading-none text-white/[0.07]"
+          className="pointer-events-none absolute -bottom-4 right-3 select-none font-mono text-[7rem] font-extrabold leading-none text-white/[0.07]"
           aria-hidden="true"
         >
           {project.index}
@@ -102,7 +102,7 @@ function ProjectVisual({ project }: { project: Project }) {
 
       <div className="absolute inset-0 flex flex-col items-center justify-center px-6" style={{ transform: 'translateZ(36px)' }}>
         <span
-          className="font-sora text-7xl font-extrabold sm:text-8xl"
+          className="font-mono text-7xl font-extrabold sm:text-8xl"
           style={{
             background: `linear-gradient(120deg, ${from}, ${to})`,
             WebkitBackgroundClip: 'text',
@@ -126,7 +126,7 @@ function ProjectVisual({ project }: { project: Project }) {
       </div>
 
       <span
-        className="pointer-events-none absolute -bottom-4 right-3 select-none font-sora text-[7rem] font-extrabold leading-none text-white/[0.05]"
+        className="pointer-events-none absolute -bottom-4 right-3 select-none font-mono text-[7rem] font-extrabold leading-none text-white/[0.05]"
         aria-hidden="true"
       >
         {project.index}

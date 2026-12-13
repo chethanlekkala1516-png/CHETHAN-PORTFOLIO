@@ -21,7 +21,7 @@ export function Journey() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Interactive Journey"
           title={
             <>
@@ -58,7 +58,7 @@ export function Journey() {
                 <Reveal delay={reduced ? 0 : Math.min(i * 0.05, 0.2)}>
                   <article className="group rounded-3xl border border-white/[0.08] bg-surface/60 p-6 transition-all duration-500 hover:border-acc/35 hover:bg-surface sm:p-8" data-hover>
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <span className="font-sora text-4xl font-extrabold leading-none text-outline transition-opacity group-hover:opacity-80 sm:text-5xl" aria-hidden="true">
+                      <span className="font-mono text-4xl font-extrabold leading-none text-outline transition-opacity group-hover:opacity-80 sm:text-5xl" aria-hidden="true">
                         {milestone.step}
                       </span>
                       <span className="rounded-full border border-white/12 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">

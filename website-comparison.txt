@@ -1,0 +1,58 @@
+LCKR PORTFOLIO - WEBSITE COMPARISON REPORT
+==========================================
+Date: 13 December 2026
+Main site:      https://lckr-portfolio.vercel.app
+Alternate site: https://lckr-portfolio-1.vercel.app
+
+VERDICT
+-------
+The main site wins clearly: 9.2/10 vs 7.4/10.
+On every measurable criterion that matters to a visitor or recruiter
+(reaching the owner, speed, findability, trust signals), the main
+site is better today.
+
+SIDE-BY-SIDE COMPARISON
+-----------------------
+Dimension        Main site                        Alternate (-1) site                Winner
+---------------  -------------------------------  ---------------------------------  -------
+Overall rating   9.2/10                           7.4/10                             Main
+Contact form     Real delivery - verified test    Stores locally only - messages     Main
+                 email arrived in Gmail (Resend)  never reach inbox - lost on
+                                                  restart ("local development mode")
+Reliability      Serverless - always awake        Render free tier sleeps -          Main
+                                                  first hit took 22 seconds
+Accessibility    Lighthouse 100                   Lighthouse 98 - heading-order      Main
+                                                  and label mismatch failures
+SEO              Lighthouse 100 - canonical,      Lighthouse 92 - no robots.txt,     Main
+                 robots.txt, sitemap, absolute    no sitemap, no canonical,
+                 OG image                         relative OG image (broken cards)
+Security         HSTS + nosniff + X-Frame-        HSTS only                          Main
+headers          Options + Referrer + CSP
+Performance      Code-split bundles, lazy 3D,     Single 189 KB JS bundle,           Main
+                 optimized images                 1.15 MB profile PNG, TBT 2610ms
+Projects         FINDIT AI with real screenshot   FINDIT AI absent entirely          Main
+                 + GitHub link, filters, status
+404 / health     Custom branded 404,              Unknown paths render home;         Main
+                 /api/health = 200 {ok:true}      health exists on Render backend
+Resume           65 KB PDF from verified data     29 KB - different version          Main
+Design           Space Grotesk/Inter/Sora,        Manrope/DM Mono, clean modern      Tie
+                 WebGL orb, GSAP/Motion           look, CLS 0 (subjective)
+Email used       chethanlekkala1516@gmail.com     CHETHANKUMARREDDYLEKKALA@GMAIL.COM Main
+
+RECOMMENDATION
+--------------
+1. Make https://lckr-portfolio.vercel.app your one public link - put it
+   on your resume, LinkedIn, and GitHub profile. It is already the
+   canonical URL in the site metadata.
+2. Retire or redirect the -1 domain. Two live sites with different
+   emails, different resumes, and split identity will confuse
+   recruiters - and visitors messaging through the -1 site are
+   messaging into a void (stored locally, never delivered).
+3. If you like the -1 design, port its visual ideas into the main
+   codebase instead of maintaining two deployments. Its only
+   structural advantage (a conventional Express backend on Render) is
+   a liability here: slow cold starts and ephemeral storage versus
+   the main site's serverless setup that works instantly.
+
+The -1 build is a solid 7.4 foundation, but today the main site is
+the better portfolio to share.

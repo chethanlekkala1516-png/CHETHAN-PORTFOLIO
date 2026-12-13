@@ -1,0 +1,14 @@
+Dimension,Main Site (lckr-portfolio.vercel.app),Alternate Site (lckr-portfolio-1.vercel.app),Winner,Notes
+Overall Rating,9.2/10,7.4/10,Main site,"Main wins on every measurable criterion that matters to visitors and recruiters"
+Contact Form,"Real delivery - verified test email arrived in Gmail via Resend","Backend only stores locally (local development mode) - messages never reach the owner and are lost on server restart",Main site,"Most important functional difference"
+Reliability,"Serverless - always awake - instant response","Render free tier sleeps - first hit took 22 seconds",Main site,"Cold start hurts first impressions and form submissions"
+Accessibility,"Lighthouse 100","Lighthouse 98 - fails heading-order and label-content-name-mismatch",Main site,
+SEO,"Lighthouse 100 - canonical URL - robots.txt - sitemap.xml - absolute OG image","Lighthouse 92 - no robots.txt - no sitemap - no canonical - relative OG image breaks social cards",Main site,
+Security Headers,"HSTS + nosniff + X-Frame-Options + Referrer-Policy + CSP","HSTS only",Main site,
+Performance,"Code-split bundles - lazy-loaded 3D - optimized images","Single 189 KB JS bundle - 1.15 MB profile PNG - TBT 2610ms",Main site,"Main Lighthouse: Accessibility 100 / Best Practices 100 / SEO 100"
+Projects,"FINDIT AI showcased with real screenshot and GitHub link - filters - status - contribution","FINDIT AI absent from the build entirely",Main site,
+404 and Health,"Custom branded 404 page - /api/health returns 200 {ok:true}","Unknown paths silently render home page - backend health endpoint exists on Render",Main site,
+Resume,"65 KB PDF generated from verified portfolio data","29 KB file - different version",Main site,
+Design,"Space Grotesk / Inter / Sora - WebGL orb - GSAP and Motion choreography","Manrope / DM Mono - clean modern look - CLS 0",Tie,"Subjective - both competent; main site is more distinctive"
+Email Used,chethanlekkala1516@gmail.com,CHETHANKUMARREDDYLEKKALA@GMAIL.COM,Main site,"Alternate site uses a different email - inconsistency risk for recruiters"
+Recommendation,"Keep as the primary public link - already the canonical domain","Retire or redirect - do not split identity across two domains",Main site,"Put the main URL on resume - LinkedIn and GitHub profile"

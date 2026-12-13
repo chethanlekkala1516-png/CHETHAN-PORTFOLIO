@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#08080D',
+        ink: '#08090D',
         coal: '#101018',
         surface: '#161620',
-        acc: '#9875FF',
-        ice: '#68D8FF',
+        acc: '#9B72FF',
+        ice: '#45D9C4',
         primary: '#F5F5FA',
         muted: '#A0A0B2',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sora: ['Sora', '"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
         body: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       animation: {

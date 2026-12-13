@@ -94,7 +94,7 @@ export function Nav() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group flex items-baseline gap-1 font-sora text-xl font-extrabold tracking-tight text-primary"
+            className="group flex items-baseline gap-1 font-mono text-xl font-extrabold tracking-tight text-primary"
             aria-label="LCKR — back to top"
           >
             {profile.brand}
@@ -193,7 +193,7 @@ export function Nav() {
             aria-label="Site navigation"
           >
             <div className="flex h-[72px] items-center justify-between px-5 sm:px-8">
-              <span className="font-sora text-xl font-extrabold text-primary">
+              <span className="font-mono text-xl font-extrabold text-primary">
                 {profile.brand}
                 <span className="text-acc">.</span>
               </span>

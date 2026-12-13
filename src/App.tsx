@@ -12,6 +12,7 @@ import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
+import { GitHub } from './sections/GitHub';
 import { Journey } from './sections/Journey';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
@@ -105,6 +106,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <GitHub />
         <Journey />
         <Achievements />
         <Contact />

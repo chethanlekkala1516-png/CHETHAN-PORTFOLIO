@@ -57,7 +57,7 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-acc/16 blur-[140px]" />
         <div className="absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-ice/12 blur-[140px]" />
-        <div className="absolute right-[8%] top-[6%] hidden select-none font-sora text-[13rem] font-extrabold leading-none text-outline opacity-25 lg:block">
+        <div className="absolute right-[8%] top-[6%] hidden select-none font-mono text-[13rem] font-extrabold leading-none text-outline opacity-25 lg:block">
           LCKR
         </div>
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
@@ -122,7 +122,7 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
                 onClick={() => scrollToId('projects')}
                 className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-acc to-ice px-7 py-3.5 text-xs font-bold tracking-[0.18em] text-[#0b0618] shadow-[0_0_36px_rgba(152,117,255,0.35)] transition-shadow hover:shadow-[0_0_52px_rgba(104,216,255,0.45)]"
               >
-                EXPLORE MY WORK
+                VIEW PROJECTS
                 <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               </button>
             </Magnetic>
@@ -166,7 +166,7 @@ export function Hero({ started, paused, onToggleMotion }: HeroProps) {
           <div className="hero-fade mt-10 flex flex-wrap items-center gap-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-2 text-emerald-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" aria-hidden="true" />
-              Currently learning, building &amp; exploring
+              Open to internship opportunities
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2">
               <GraduationCap size={14} className="text-ice" aria-hidden="true" />

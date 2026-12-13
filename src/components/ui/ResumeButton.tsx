@@ -49,7 +49,7 @@ export function ResumeButton({ variant = 'hero' }: ResumeButtonProps) {
       className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-[0.18em] text-primary backdrop-blur transition-colors hover:border-acc/50 hover:bg-white/[0.08]"
     >
       <Download size={15} aria-hidden="true" />
-      MY RÉSUMÉ
+      DOWNLOAD RESUME
     </a>
   );
 }

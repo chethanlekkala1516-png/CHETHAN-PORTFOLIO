@@ -157,7 +157,7 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Contact"
           title={
             <>

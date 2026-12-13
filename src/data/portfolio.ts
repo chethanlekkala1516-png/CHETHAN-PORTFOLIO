@@ -21,7 +21,7 @@ export const profile = {
   institution: 'NIAT at Annamacharya University',
   batch: '2026–2030',
   tagline: 'ENGINEERING IDEAS INTO DIGITAL EXPERIENCES.',
-  heroTagline: 'THINK. BUILD. INNOVATE.',
+  heroTagline: 'Aspiring Software Developer | AI & IoT Enthusiast',
   heroIntro:
     "I'm exploring technology, developing digital products and transforming ideas into meaningful experiences.",
   positioning:
@@ -45,11 +45,35 @@ export const socials = {
   linkedin: 'https://linkedin.com/in/chethan-kumar-reddy-lekkala-42320b430',
 };
 
+/**
+ * Verified public repositories shown in the GitHub section.
+ * Only repos that really exist on the profile — no invented projects.
+ */
+export const githubRepos = [
+  {
+    name: 'Lost-Found',
+    title: 'FINDIT AI',
+    description:
+      'AI-powered campus lost & found platform — report items, smart matching, ownership verification, notifications and an admin dashboard.',
+    stack: 'React · Supabase · Node.js · Express · Gemini AI',
+    href: 'https://github.com/chethanlekkala1516-png/Lost-Found',
+  },
+  {
+    name: 'CHETHAN-PORTFOLIO',
+    title: 'LCKR Portfolio',
+    description:
+      'This website — interactive WebGL hero, cinematic GSAP/Motion choreography and accessible, server-delivered contact form.',
+    stack: 'React · TypeScript · Three.js · GSAP · Motion · Tailwind CSS',
+    href: 'https://github.com/chethanlekkala1516-png/CHETHAN-PORTFOLIO',
+  },
+];
+
 export const navLinks = [
   { id: 'home', label: 'HOME' },
   { id: 'about', label: 'ABOUT' },
   { id: 'skills', label: 'SKILLS' },
   { id: 'projects', label: 'PROJECTS' },
+  { id: 'github', label: 'GITHUB' },
   { id: 'journey', label: 'JOURNEY' },
   { id: 'contact', label: 'CONTACT' },
 ] as const;
@@ -93,7 +117,7 @@ export type SkillCategory =
   | 'Programming'
   | 'Frontend'
   | 'Backend'
-  | 'Data'
+  | 'Databases'
   | 'Tools'
   | 'Emerging Technologies';
 
@@ -113,7 +137,7 @@ export const skills: Skill[] = [
   { name: 'React', category: 'Frontend', status: 'Learning' },
   { name: 'Node.js', category: 'Backend', status: 'Exploring' },
   { name: 'Express', category: 'Backend', status: 'Exploring' },
-  { name: 'SQLite', category: 'Data', status: 'Exploring' },
+  { name: 'SQLite', category: 'Databases', status: 'Exploring' },
   { name: 'Git', category: 'Tools', status: 'Used in projects' },
   { name: 'GitHub', category: 'Tools', status: 'Used in projects' },
   { name: 'Google Antigravity', category: 'Tools', status: 'Exploring' },

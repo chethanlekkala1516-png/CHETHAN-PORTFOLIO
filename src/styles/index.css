@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --ink: #08080d;
+  --ink: #08090d;
   --coal: #101018;
   --surface: #161620;
-  --acc: #9875ff;
-  --ice: #68d8ff;
+  --acc: #9b72ff;
+  --ice: #45d9c4;
   --primary: #f5f5fa;
   --muted: #a0a0b2;
   --border: rgba(255, 255, 255, 0.12);
@@ -40,7 +40,7 @@ body {
   background: #0b0b12;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2b2440, #1d2b38);
+  background: linear-gradient(180deg, #2b2440, #14332f);
   border-radius: 8px;
   border: 2px solid #0b0b12;
 }
@@ -106,12 +106,12 @@ body {
 .css-orb {
   background:
     radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 42%),
-    radial-gradient(circle at 72% 78%, rgba(104, 216, 255, 0.55), rgba(104, 216, 255, 0) 55%),
+    radial-gradient(circle at 72% 78%, rgba(69, 217, 196, 0.55), rgba(69, 217, 196, 0) 55%),
     radial-gradient(circle at 50% 50%, #3a2f5e 0%, #181524 58%, #0d0c16 100%);
   box-shadow:
     inset -30px -30px 80px rgba(0, 0, 0, 0.65),
-    inset 12px 12px 40px rgba(152, 117, 255, 0.35),
-    0 0 120px rgba(152, 117, 255, 0.22);
+    inset 12px 12px 40px rgba(155, 114, 255, 0.35),
+    0 0 120px rgba(155, 114, 255, 0.22);
 }
 
 /* Hide native cursor only when the custom cursor is active (fine pointers) */
